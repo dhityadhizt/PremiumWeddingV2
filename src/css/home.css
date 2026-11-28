@@ -1,15 +1,18 @@
 .home {
     width: 100%;
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
     text-align: center;
-    color: #000000;
+    color: #1a2436;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
     position: relative;
     overflow: hidden;
-    
+    background-color: #f6f4ef;
+
     /* Efek Fade-in Container */
     opacity: 0;
     visibility: hidden;
@@ -24,18 +27,18 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url('../assets/images/background.jpeg');
+    background-image: url('../assets/images/bg.jpeg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    z-index: 0; /* Berada di paling belakang */
-    
+    z-index: 0;
+
     /* Efek fade out transparan hanya pada background di bagian bawah */
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
-    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 70%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 70%, rgba(0, 0, 0, 0) 100%);
 }
 
-/* 2. Lapisan overlay putih transparan di atas background */
+/* 2. Lapisan overlay tipis di atas background */
 .home::before {
     content: '';
     position: absolute;
@@ -45,102 +48,150 @@
     height: 100%;
     background-color: rgba(255, 255, 255, 0.20);
     z-index: 1;
+    pointer-events: none;
 }
 
-/* Memastikan seluruh konten berada di atas background & overlay */
-.home > * {
-    position: relative;
-    z-index: 2;
-    
-    /* State awal sebelum .active (untuk staggered animation) */
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-/* Ketika .home memiliki class .active */
 .home.active {
     opacity: 1;
     visibility: visible;
 }
 
-/* --- STAGGERED DELAY UNTUK SETIAP ELEMEN ANAK --- */
-.home.active > *:nth-child(1) {
+.home-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.home-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.home-info > * {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    will-change: opacity, transform;
+}
+
+.home.active .home-info > * {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Bingkai Foto Arch (menyamai gaya welcome) */
+.home-photo-arch {
+    position: relative;
+    width: min(64vw, 245px);
+    height: 33dvh;
+    max-height: 300px;
+    min-height: 185px;
+    margin: 0 auto 0.5rem;
+    border-radius: 0 0 999px 999px;
+    overflow: visible;
+    flex-shrink: 0;
+}
+
+.home.active .home-info > .home-photo-arch {
     transition-delay: 0.3s;
-    opacity: 1;
-    transform: translateY(0);
 }
 
-.home.active > *:nth-child(2) {
-    transition-delay: 0.5s;
-    opacity: 1;
-    transform: translateY(0);
+.home-photo-arch .arch-image-wrap {
+    width: 100%;
+    height: 100%;
+    border-radius: 0 0 999px 999px;
+    overflow: hidden;
+    border: 2px solid #c5a059;
+    border-top: none;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+    background-color: #e9e4d9;
 }
 
-.home.active > *:nth-child(3) {
-    transition-delay: 0.7s;
-    opacity: 1;
-    transform: translateY(0);
+.home-photo-arch::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -6px;
+    right: -6px;
+    bottom: -6px;
+    border-radius: 0 0 999px 999px;
+    border: 1px solid rgba(197, 160, 89, 0.72);
+    border-top: none;
+    pointer-events: none;
 }
 
-.home.active > *:nth-child(4) {
-    transition-delay: 0.9s;
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.home.active > *:nth-child(5) {
-    transition-delay: 1.1s;
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.home.active > *:nth-child(6) {
-    transition-delay: 1.3s;
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Sisa styling elemen tetap sama seperti sebelumnya */
-.home h2 {
-    font-size: 2.4rem;
-    font-family: var(--sacramento);
-    font-weight: 400;
-    text-shadow: 0 1px 4px rgba(255, 255, 255, 0.8);
-}
-
-.home figure {
-    margin: 2rem auto 0;
-}
-
-.home figure img {
-    width: 10rem;
-    height: 10rem;
-    border-radius: 50%;
+.home-photo-arch img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    box-shadow: var(--shadow-md);
-    border: 3px solid #ffffff;
+    object-position: center 20%;
+    display: block;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
 }
 
-.home figure figcaption {
-    margin: 0 0 0.5rem;
-    font-weight: 400;
+/* Tata letak & tipografi tulisan menyamai welcome */
+.home h2#home-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: clamp(0.75rem, 2.6vw, 0.9rem);
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: #334155;
+    text-shadow: 0 1px 4px rgba(255, 255, 255, 0.85);
+    margin: 0.35rem 0 0;
+}
+
+.home.active .home-info > h2#home-title {
+    transition-delay: 0.5s;
+}
+
+.home-couple-name {
     font-family: var(--sacramento);
-    font-size: var(--fontSize-heading-lg);
-    text-shadow: 0 1px 4px rgba(255, 255, 255, 0.8);
+    font-size: clamp(2.85rem, 11.5vw, 3.85rem);
+    font-weight: 700;
+    line-height: 1.08;
+    color: #1a2841;
+    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
+    margin: 0.1rem 0 0.2rem;
+}
+
+.home.active .home-info > .home-couple-name {
+    transition-delay: 0.7s;
 }
 
 .home h3 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: clamp(0.85rem, 3vw, 1rem);
     font-weight: 500;
-    text-shadow: 0 1px 4px rgba(255, 255, 255, 0.8);
+    color: #1e293b;
+    text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
+    margin: 0;
+}
+
+.home.active .home-info > h3 {
+    transition-delay: 0.9s;
 }
 
 .home .home-time {
-    margin-top: 1rem;
+    margin-top: 0.85rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
+    gap: 0.85rem;
+}
+
+.home.active .home-info > .home-time {
+    transition-delay: 1.1s;
 }
 
 .home .home-time div {
@@ -149,9 +200,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #000;
+    border: 1px solid #c5a059;
     border-radius: 8px;
-    background-color: rgba(255, 255, 255, 0.75);
+    background-color: rgba(255, 255, 255, 0.78);
 }
 
 .home .home-time div p {
@@ -165,22 +216,44 @@
     display: block;
 }
 
-.home a {
-    padding: 0.5rem 1rem;
-    color: #fff;
-    font-size: 1rem;
-    background-color: #000;
-    margin: 1rem auto;
-    border-radius: 20px;
+.home a.home-calendar-btn {
+    padding: 0.6rem 1.45rem;
+    color: #f8fafc;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: linear-gradient(180deg, #24324a 0%, #162033 100%);
+    border: 1.5px solid #c5a059;
+    margin: 1rem auto 0.5rem;
+    border-radius: 999px;
     width: fit-content;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
 
-.home a i {
-    font-size: 1.2rem;
+.home.active .home-info > .home-calendar-btn {
+    transition-delay: 1.3s;
+}
+
+.home a.home-calendar-btn:hover {
+    color: #162033;
+    background: #ffffff;
+    border-color: #c5a059;
+    transform: translateY(-2px);
+}
+
+.home a.home-calendar-btn i {
+    font-size: 1.15rem;
+    color: #e2be78;
+    transition: color 0.25s ease;
+}
+
+.home a.home-calendar-btn:hover i {
+    color: #162033;
 }
 
 .home .scroll_down {
@@ -188,7 +261,15 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.78rem;
+    color: #334155;
+}
+
+.home.active .home-info > .scroll_down {
+    transition-delay: 1.45s;
 }
 
 .home svg {
@@ -197,4 +278,20 @@
     right: 0;
     bottom: -14rem;
     z-index: -10;
+}
+
+@media screen and (min-width: 769px) {
+    .home-content {
+        max-width: 520px;
+    }
+
+    .home-photo-arch {
+        width: 245px;
+        height: 32dvh;
+        max-height: 300px;
+    }
+
+    .home-couple-name {
+        font-size: 4rem;
+    }
 }
