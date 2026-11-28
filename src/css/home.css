@@ -178,11 +178,11 @@
 .home .home-center-ornament {
     position: relative;
     z-index: 3;
-    width: min(96vw, 410px);
+    width: min(96vw, 500px);
     height: auto;
     max-height: 21dvh;
     object-fit: contain;
-    margin: -5.2rem auto 0.25rem;
+    margin: -7.2rem auto 0.25rem;
     transform: none;
     pointer-events: none;
     user-select: none;
