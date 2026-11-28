@@ -7,6 +7,7 @@ export const home = () => {
 
     const homeWrap = homeContainer.querySelector('.home-wrap') || homeContainer;
     const figureElement = homeWrap.querySelector('figure');
+    const coupleNameElement = homeWrap.querySelector('.home-couple-name');
     const timeElement = homeWrap.querySelector('h3');
     const homeTime = homeWrap.querySelector('.home-time');
     const calendarAnchor = homeWrap.querySelector('a');
@@ -14,14 +15,16 @@ export const home = () => {
     let intervalId = null;
 
     const generateFigureContent = ({bride}) => {
-        const {L: {name: brideLName}, P: {name: bridePName}, couple: coupleImage} = bride;
+        const {couple: coupleImage} = bride;
         return `
-            <figcaption>
-                ${brideLName.split(' ')[0]} &amp; ${bridePName.split(' ')[0]}
-            </figcaption>
             <div class="arch-image-wrap">
                 <img src="${coupleImage}" alt="couple animation">
             </div>`;
+    };
+
+    const generateCoupleName = ({bride}) => {
+        const {L: {name: brideLName}, P: {name: bridePName}} = bride;
+        return `${brideLName.split(' ')[0]} &amp; ${bridePName.split(' ')[0]}`;
     };
 
     const generateTimeContent = ({time}) => {
@@ -76,6 +79,7 @@ export const home = () => {
     const initializeHome = () => {
         const {bride, time, link} = data;
         if (figureElement) figureElement.innerHTML = generateFigureContent({bride});
+        if (coupleNameElement) coupleNameElement.innerHTML = generateCoupleName({bride});
         if (timeElement) timeElement.innerHTML = generateTimeContent({time});
         if (calendarAnchor) calendarAnchor.href = link.calendar;
         startCountdown(homeTime, time);
