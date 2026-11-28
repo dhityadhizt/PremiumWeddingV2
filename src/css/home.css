@@ -174,7 +174,7 @@
     display: block;
 }
 
-/* 2. Ornamen Diam (Lebih besar & lebih naik menutup bawah foto) */
+/* 2. Ornamen border.png Diam (Lebih besar & lebih naik menutup bawah foto) */
 .home .home-center-ornament {
     position: relative;
     z-index: 3;
@@ -182,7 +182,7 @@
     height: auto;
     max-height: 21dvh;
     object-fit: contain;
-    margin: -7.2rem auto 0.25rem;
+    margin: -5.2rem auto 0.25rem;
     transform: none;
     pointer-events: none;
     user-select: none;
