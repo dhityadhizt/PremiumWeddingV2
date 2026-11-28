@@ -178,11 +178,12 @@
 .home .home-center-ornament {
     position: relative;
     z-index: 3;
-    width: min(92vw, 380px);
+    width: min(86vw, 350px);
     height: auto;
-    max-height: 16.5dvh;
+    max-height: 16dvh;
     object-fit: contain;
-    margin: -3.6rem auto 0.25rem;
+    margin: -3.2rem auto 0.25rem;
+    transform: none;
     pointer-events: none;
     user-select: none;
     flex-shrink: 0;
@@ -340,9 +341,9 @@
     }
 
     .home .home-center-ornament {
-        width: 750px;
+        width: 410px;
         max-height: 155px;
-        margin: -8.4rem auto 0.3rem;
+        margin: -4.4rem auto 0.3rem;
     }
 
     .home .home-couple-name {
