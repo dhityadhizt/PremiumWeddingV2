@@ -55,10 +55,9 @@ main > section.wishas {
   position: relative;
   padding: 3rem 1rem;
   width: 100%;
-  overflow: hidden; /* Mencegah elemen mask keluar batas */
+  overflow: hidden;
 }
 
-/* Lapisan background gambar dengan efek fade transparan di atas & bawah */
 main > section#bride::after,
 main > section.hadist::after,
 main > section.time::after,
@@ -70,32 +69,30 @@ main > section.wishas::after {
   left: 0;
   width: 100%;
   height: 100%;
-  
+
   background-image: url('../images/bg2.jpeg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  
-  /* Efek fade transparan (Atas & Bawah memudar) */
+
   -webkit-mask-image: linear-gradient(
-    to bottom, 
-    rgba(0, 0, 0, 0) 0%, 
-    rgba(0, 0, 0, 1) 15%, 
-    rgba(0, 0, 0, 1) 85%, 
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 15%,
+    rgba(0, 0, 0, 1) 85%,
     rgba(0, 0, 0, 0) 100%
   );
   mask-image: linear-gradient(
-    to bottom, 
-    rgba(0, 0, 0, 0) 0%, 
-    rgba(0, 0, 0, 1) 15%, 
-    rgba(0, 0, 0, 1) 85%, 
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 15%,
+    rgba(0, 0, 0, 1) 85%,
     rgba(0, 0, 0, 0) 100%
   );
-  
+
   z-index: 1;
 }
 
-/* Lapisan overlay putih untuk meredupkan background */
 main > section#bride::before,
 main > section.hadist::before,
 main > section.time::before,
@@ -111,7 +108,6 @@ main > section.wishas::before {
   z-index: 2;
 }
 
-/* Memastikan seluruh konten seksi berada di atas lapisan background & overlay */
 main > section#bride > *,
 main > section.hadist > *,
 main > section.time > *,
@@ -122,43 +118,47 @@ main > section.wishas > * {
 }
 
 /* ==========================================================
-   2. ORNAMEN PEMBATAS (BAR.PNG) DENGAN ANIMASI GOYANG HALUS
+   2. ORNAMEN PEMBATAS (BAR.PNG) - ANIMASI TERPISAH DARI AOS
    ========================================================== */
+.ornament-wrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2.5rem auto;
+  pointer-events: none;
+  position: relative;
+  z-index: 5;
+}
+
 .divider-ornament {
   display: block;
-  margin: 2.5rem auto;
   width: 100%;
   max-width: 450px;
   height: auto;
   object-fit: contain;
   pointer-events: none;
-  z-index: 5;
-  animation: swaySmooth 4s ease-in-out infinite alternate;
+  will-change: transform;
+  animation: swayOrnamentCenter 6s ease-in-out infinite;
 }
 
-/* Penyesuaian khusus layar HP agar jarak atas-bawah sangat rapat & pas */
 @media screen and (max-width: 768px) {
+  .ornament-wrapper,
+  .ornament-wrapper.divider-spacing {
+    margin: 0.5rem auto;
+  }
+
   .divider-ornament {
     max-width: 350px;
-    margin: 0.5rem auto 0.5rem auto !important;
-  }
-
-  .divider-ornament.divider-spacing {
-    margin-top: 0.8rem !important;
-    margin-bottom: 0.5rem !important;
   }
 }
 
-/* Keyframe Animasi Bergoyang & Melayang Halus */
-@keyframes swaySmooth {
-  0% {
-    transform: translateY(0) rotate(-1deg) scale(1);
+@keyframes swayOrnamentCenter {
+  0%, 100% {
+    transform: translateY(0) scale(1);
   }
   50% {
-    transform: translateY(-5px) rotate(0deg) scale(1.02);
-  }
-  100% {
-    transform: translateY(0) rotate(1deg) scale(1);
+    transform: translateY(-4px) scale(1.015);
   }
 }
 
