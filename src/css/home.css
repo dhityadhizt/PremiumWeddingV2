@@ -174,15 +174,15 @@
     display: block;
 }
 
-/* 2. Ornamen Center.png Diam (Sebagian menutup bawah foto, di atas tulisan) */
+/* 2. Ornamen Center.png Diam (Lebih besar & lebih naik menutup bawah foto) */
 .home .home-center-ornament {
     position: relative;
     z-index: 3;
-    width: min(82vw, 350px);
+    width: min(92vw, 380px);
     height: auto;
-    max-height: 13dvh;
+    max-height: 16.5dvh;
     object-fit: contain;
-    margin: -2.8rem auto 0.1rem;
+    margin: -3.6rem auto 0.25rem;
     pointer-events: none;
     user-select: none;
     flex-shrink: 0;
@@ -200,7 +200,7 @@
     text-transform: uppercase;
     color: #334155;
     text-shadow: 0 1px 4px rgba(255, 255, 255, 0.85);
-    margin: 0.15rem 0 0;
+    margin: 0.35rem 0 0;
 }
 
 .home .home-couple-name {
@@ -340,9 +340,9 @@
     }
 
     .home .home-center-ornament {
-        width: 350px;
-        max-height: 125px;
-        margin-top: -2.5rem;
+        width: 410px;
+        max-height: 155px;
+        margin: -4.4rem auto 0.3rem;
     }
 
     .home .home-couple-name {
