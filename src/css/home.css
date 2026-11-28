@@ -174,17 +174,17 @@
     display: block;
 }
 
-/* 2. Ornamen border.png Diam (Pas di tengah di HP, besar & naik menutup bawah foto) */
+/* 2. Ornamen border.png Diam (Lebih besar di HP, tetap di tengah & naik menutup bawah foto) */
 .home .home-center-ornament {
     position: relative;
     z-index: 3;
     display: block;
-    width: min(86vw, 340px);
+    width: min(96vw, 400px);
     height: auto;
-    max-height: 18dvh;
+    max-height: 22dvh;
     object-fit: contain;
-    margin: -7.8rem auto 0.25rem;
-    transform: none;
+    margin: -6.4rem auto 0.25rem;
+    transform: translateX(0);
     pointer-events: none;
     user-select: none;
     flex-shrink: 0;
