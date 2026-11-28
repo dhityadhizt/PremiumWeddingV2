@@ -3,15 +3,27 @@ import {monthNameToNumber} from "../utils/helper.js";
 
 export const home = () => {
     const homeContainer = document.querySelector('.home');
-    const [_, figureElement, timeElement, homeTime, calendarAnchor] = homeContainer.children;
+    if (!homeContainer) return;
+
+    const figureElement = homeContainer.querySelector('.home-photo-arch');
+    const coupleNameElement = homeContainer.querySelector('.home-couple-name');
+    const timeElement = homeContainer.querySelector('h3');
+    const homeTime = homeContainer.querySelector('.home-time');
+    const calendarAnchor = homeContainer.querySelector('.home-calendar-btn');
+
+    let intervalId = null;
 
     const generateFigureContent = ({bride}) => {
-        const {L: {name: brideLName}, P: {name: bridePName}, couple: coupleImage} = bride;
+        const {couple: coupleImage} = bride;
         return `
-            <img src="${coupleImage}" alt="couple animation">
-            <figcaption>
-                ${brideLName.split(' ')[0]} & ${bridePName.split(' ')[0]}
-            </figcaption>`;
+            <div class="arch-image-wrap">
+                <img src="${coupleImage}" alt="couple animation">
+            </div>`;
+    };
+
+    const generateCoupleName = ({bride}) => {
+        const {L: {name: brideLName}, P: {name: bridePName}} = bride;
+        return `${brideLName.split(' ')[0]} &amp; ${bridePName.split(' ')[0]}`;
     };
 
     const generateTimeContent = ({time}) => {
@@ -37,7 +49,8 @@ export const home = () => {
                 </div>`;
     };
 
-    const updateCountdown = (endTime, homeTime) => {
+    const updateCountdown = (endTime, targetEl) => {
+        if (!targetEl) return;
         const now = new Date().getTime();
         const distance = endTime - now;
 
@@ -47,26 +60,27 @@ export const home = () => {
         const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
         if (distance < 0) {
-            clearInterval(intervalId);
-            homeTime.innerHTML = generateCountdownMarkup(0, 0, 0, 0);
+            if (intervalId) clearInterval(intervalId);
+            targetEl.innerHTML = generateCountdownMarkup(0, 0, 0, 0);
         } else {
-            homeTime.innerHTML = generateCountdownMarkup(days, hours, minutes, seconds);
+            targetEl.innerHTML = generateCountdownMarkup(days, hours, minutes, seconds);
         }
     };
 
-    const startCountdown = (homeTime, timeData) => {
+    const startCountdown = (targetEl, timeData) => {
         const {year, month, date} = timeData.reception;
         const endTime = new Date(`${String(year)}-${String(monthNameToNumber(month)).padStart(2, '0')}-${String(date).padStart(2, '0')}T00:00:00`);
 
-        updateCountdown(endTime, homeTime);
-        setInterval(() => updateCountdown(endTime, homeTime), 1000);
+        updateCountdown(endTime, targetEl);
+        intervalId = setInterval(() => updateCountdown(endTime, targetEl), 1000);
     };
 
     const initializeHome = () => {
         const {bride, time, link} = data;
-        figureElement.innerHTML = generateFigureContent({bride});
-        timeElement.innerHTML = generateTimeContent({time});
-        calendarAnchor.href = link.calendar;
+        if (figureElement) figureElement.innerHTML = generateFigureContent({bride});
+        if (coupleNameElement) coupleNameElement.innerHTML = generateCoupleName({bride});
+        if (timeElement) timeElement.innerHTML = generateTimeContent({time});
+        if (calendarAnchor) calendarAnchor.href = link.calendar;
         startCountdown(homeTime, time);
     };
 
