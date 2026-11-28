@@ -178,7 +178,7 @@
 .home .home-center-ornament {
     position: relative;
     z-index: 3;
-    width: min(96vw, 500px);
+    width: min(96vw, 720px);
     height: auto;
     max-height: 21dvh;
     object-fit: contain;
