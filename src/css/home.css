@@ -4,7 +4,7 @@
     text-align: center;
     color: #1a2436;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     flex-direction: column;
     position: relative;
@@ -52,7 +52,7 @@
     z-index: 2;
 }
 
-/* Wrapper utama: foto di atas, tulisan di bawah, lebar & ritme seperti welcome */
+/* Wrapper utama: padding-top 0 agar foto menempel tepat di atas */
 .home-wrap {
     width: 100%;
     max-width: 480px;
@@ -120,13 +120,13 @@
     transform: translateY(0);
 }
 
-/* 1. Bingkai Foto Arch di Atas (seperti .welcome-photo-arch) */
+/* Bingkai Foto Arch menempel di batas atas (persis seperti welcome) */
 .home figure {
     position: relative;
     width: min(68vw, 275px);
-    height: 38dvh;
-    max-height: 320px;
-    min-height: 200px;
+    height: 41dvh;
+    max-height: 360px;
+    min-height: 210px;
     margin: 0 auto 0.65rem;
     border-radius: 0 0 999px 999px;
     overflow: visible;
@@ -165,7 +165,7 @@
     display: block;
 }
 
-/* 2. Tulisan di Bawah Foto */
+/* Tulisan di Bawah Foto */
 .home h2 {
     font-family: 'Josefin Sans', sans-serif;
     font-size: clamp(0.75rem, 2.6vw, 0.9rem);
@@ -299,8 +299,8 @@
 
     .home figure {
         width: 270px;
-        height: 36dvh;
-        max-height: 330px;
+        height: 39dvh;
+        max-height: 370px;
     }
 
     .home .home-couple-name {
