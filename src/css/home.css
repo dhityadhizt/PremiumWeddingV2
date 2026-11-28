@@ -174,16 +174,16 @@
     display: block;
 }
 
-/* 2. Ornamen border.png Diam (Lebih besar di HP, tetap di tengah & naik menutup bawah foto) */
+/* Ornamen border.png Diam: proporsional, naik menutup bawah foto, & lebih simetris di HP */
 .home .home-center-ornament {
     position: relative;
     z-index: 3;
     display: block;
-    width: min(96vw, 400px);
+    width: min(84vw, 330px);
     height: auto;
-    max-height: 22dvh;
+    max-height: 25dvh;
     object-fit: contain;
-    margin: -6.4rem auto 0.25rem;
+    margin: -6rem auto 0.25rem;
     transform: translateX(0);
     pointer-events: none;
     user-select: none;
